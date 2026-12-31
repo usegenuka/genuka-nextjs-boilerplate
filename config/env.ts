@@ -36,6 +36,7 @@ export const env = {
   app: {
     env: getEnvVariable('NODE_ENV', false) || 'development',
     port: parseInt(getEnvVariable('PORT', false) || '3000'),
+    sessionSecret: getEnvVariable('SESSION_SECRET'),
   },
 
   // Security Configuration

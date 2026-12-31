@@ -24,7 +24,7 @@ export async function proxy(request: NextRequest) {
 
   try {
     const secret = new TextEncoder().encode(
-      process.env.GENUKA_CLIENT_SECRET!
+      process.env.SESSION_SECRET!
     );
     const { jwtVerify } = await import("jose");
     await jwtVerify(token, secret);
