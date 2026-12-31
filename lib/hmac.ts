@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import { env } from '@/config/env';
 
 export const generateHmac = async (
@@ -39,5 +40,7 @@ export const verifyHmac = async (
   receivedHmac: string
 ): Promise<boolean> => {
   const expectedHmac = await generateHmac(params);
-  return expectedHmac === receivedHmac;
+  const expected = Buffer.from(expectedHmac);
+  const received = Buffer.from(receivedHmac);
+  return expected.length === received.length && timingSafeEqual(expected, received);
 };

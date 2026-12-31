@@ -172,7 +172,7 @@ Note de lecture:
 - **Version d’API figée** : usage explicite de la version admin API (`2023-11`) pour limiter les effets de bord lors des évolutions API.
 - **Payloads JSON structurés** : normalisation des requêtes avec `Content-Type: application/json` + désérialisation contrôlée.
 - **Unwrap de réponses Laravel Resource** : prise en charge de `data` encapsulé pour éviter les divergences selon endpoints.
-- **Validation de signature webhook** : vérification `x-genuka-signature` en production avec comparaison en temps constant (`timingSafeEqual`).
+- **Validation de signature webhook** : la `signature` placée par Genuka en fin de corps est vérifiée sur le corps brut, en temps constant (`lib/webhook.ts`).
 - **Fail-safe en environnement dev** : assouplissement contrôlé de certaines vérifications en local (utile pour tests d’intégration).
 
 ### 10.3 Synchronisation des données (sortante et entrante)
