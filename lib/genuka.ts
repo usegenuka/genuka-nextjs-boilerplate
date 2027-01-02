@@ -142,7 +142,7 @@ export async function exchangeCodeForToken(code: string): Promise<TokenResponse>
 }
 
 export async function refreshAccessToken(refreshToken: string): Promise<TokenResponse> {
-  const response = await fetch(`${env.genuka.url}/oauth/refresh`, {
+  const response = await fetch(`${env.genuka.url}/oauth/token/refresh`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
